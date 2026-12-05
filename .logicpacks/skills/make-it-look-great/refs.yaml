@@ -1,0 +1,42 @@
+version: 1
+kind: project
+code:
+  - id: tokens
+    path: assets/nova.css
+    symbol: bg
+    lines: [26, 39]
+    sha256: 6c0719d99d22f90a39fee79585927e5ef9d7ac242269fc25b935a097127532fa
+    role: config
+  - id: dot-field
+    path: assets/dotfield.js
+    symbol: mountDotField
+    lines: [11, 81]
+    sha256: 524cb3cf5d259b3db61b30045aff8673dd1ac92a3aa2108987f2c906294619b8
+    role: renders
+  - id: hero-markup
+    path: index.html
+    symbol: class
+    lines: [28, 40]
+    sha256: 8bc9aee50ab4b18d605051d690b5ecf712f0035a2b35f1812ab85f287567dc28
+    role: renders
+  - id: hero-layout
+    path: assets/site.css
+    symbol: position
+    lines: [12, 19]
+    sha256: adef452e232cad09ce6c48f7b699b9d991b181f721526c4b7b40372f336ccc30
+    role: config
+screens:
+  - route: /
+    file: index.html
+    line: 28
+flows:
+  - name: restyle the landing page
+    steps: ["./dev.sh", "open http://127.0.0.1:5173 at 1440 and 390 wide", "change copy or sections", "python3 scripts/check.py"]
+    demo:
+      start: ./dev.sh
+      url: http://127.0.0.1:5173/
+      action: submit the waitlist form with any email
+      expect: "status line says You are on the list, no network request"
+services: []
+verify:
+  - python3 scripts/check.py

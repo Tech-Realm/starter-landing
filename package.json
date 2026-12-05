@@ -1,0 +1,11 @@
+{
+  "name": "starter-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fast static landing page with a dot-field hero. No build step.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "sh ./dev.sh",
+    "start": "sh ./dev.sh"
+  }
+}

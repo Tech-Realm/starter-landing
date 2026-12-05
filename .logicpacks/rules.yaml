@@ -1,0 +1,28 @@
+version: 1
+protected:
+  - paths: ["assets/fonts/**"]
+    level: no-touch
+    why: Self-hosted OFL fonts with their licence file. Do not swap them for a CDN or add families.
+  - paths: ["assets/nova.css"]
+    level: maintainer-review
+    why: The colour tokens and type scale every section uses.
+forbidden:
+  - name: no-hardcoded-keys
+    regex: "(sk-|sk_live_|pk_live_|rk_live_)[A-Za-z0-9]{16,}"
+    level: failure
+    why: A static page is public. Keys never go in it.
+  - name: no-font-cdn
+    regex: "fonts\\.googleapis\\.com|fonts\\.gstatic\\.com"
+    level: failure
+    why: Fonts are self-hosted for speed and privacy.
+  - name: new-dependency
+    pattern: new dependency
+    level: needs-approval
+    why: The template has no dependencies on purpose.
+required_checks:
+  - name: html
+    run: "python3 scripts/check.py"
+limits: {max_files_changed: 30, max_lines: 1200}
+agents:
+  must_read: [make-it-look-great]
+  ask_before: [adding a framework or build step, adding analytics or third-party scripts]

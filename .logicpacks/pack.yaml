@@ -1,0 +1,15 @@
+protocol: "1.1"
+kind: repo
+name: starter-landing
+summary: Fast static landing page (dot-field hero, product preview, features, FAQ, waitlist). No build step, no keys.
+repo:
+  url: "https://github.com/Tech-Realm/starter-landing"
+  default_branch: main
+run:
+  start: "python3 -m http.server ${PORT} --bind 127.0.0.1"
+  port: 5173
+  health_url: "http://127.0.0.1:${PORT}/"
+  health_timeout: 10
+services: []
+rules: rules.yaml
+private_part: false
