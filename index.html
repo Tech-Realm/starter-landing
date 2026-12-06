@@ -1,126 +1,250 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-content="rwmbe0">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Halcyon: ship calmer releases</title>
-  <meta name="description" content="Halcyon turns every release into one calm page your whole team can read. A starter landing page template.">
-  <meta name="theme-color" content="#121212">
-  <link rel="preload" href="assets/fonts/fraunces-opsz.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/nova.css">
-  <link rel="stylesheet" href="assets/site.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121212'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23efb548'/%3E%3C/svg%3E">
-  <script type="module" src="assets/main.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'self'; base-uri 'none'">
+<!--head:start-->
+<title>Offcut: a folder of notes in, a printed zine out</title>
+<meta name="description" content="Offcut lays out a folder of notes, photos and screenshots as a small printed zine, prints it in two inks and posts it to you.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Offcut: a folder of notes in, a printed zine out">
+<meta property="og:description" content="Offcut lays out a folder of notes, photos and screenshots as a small printed zine, prints it in two inks and posts it to you.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!--head:end-->
+<meta name="theme-color" content="#ecece6">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script type="module" src="assets/main.js"></script>
 </head>
 <body>
-  <header class="nav wrap">
-    <a class="logo" href="#top" aria-label="Halcyon home"><span class="logo-dot" aria-hidden="true"></span>Halcyon</a>
-    <nav aria-label="Main">
-      <a href="#features">Features</a>
-      <a href="#how">How it works</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="btn small" href="#start">Get early access</a>
-  </header>
-
-  <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
-      <canvas id="field" class="field" aria-hidden="true"></canvas>
-      <div class="hero-copy wrap">
-        <p class="eyebrow rise">Release notes, rewritten</p>
-        <h1 id="hero-title" class="rise d1">Ship calmer<br><em>releases.</em></h1>
-        <p class="lede rise d2">Halcyon reads your merged pull requests and writes one clear page per release, for the people who use what you ship.</p>
-        <div class="cta rise d3">
-          <a class="btn primary" href="#start">Get early access</a>
-          <a class="btn" href="#how">See how it works</a>
-        </div>
-        <p class="fine mono rise d4">Free while in beta &middot; no card needed</p>
+<!-- Everything between the two page markers is written by `npm run bake` from content.js and assets/render.js. Edit those, not this. -->
+<div data-app>
+<!--page:start-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="pill" data-pill>
+  <a class="pill-brand" href="#top" aria-label="Offcut, back to top"><svg class="mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M2 2h20v10L12 22H2z"/><path d="M16 23l7-7v7z"/></svg><span>Offcut</span></a>
+  <nav class="pill-nav" aria-label="Main"><a href="#sources">What goes in</a><a href="#formats">Sizes</a><a href="#process">How it works</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
+  <a class="btn btn-s btn-paper" href="#early-access"><span>Get early access</span></a>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="hero-copy">
+    <h1 class="hero-h"><span>Notes go in.</span> <br><span>A zine lands</span> <br><span>on your doormat.</span><i class="sh" aria-hidden="true"></i><i class="sh" aria-hidden="true"></i><i class="sh" aria-hidden="true"></i></h1>
+    <p class="hero-lede serif">Offcut lays out a folder of notes, photos and screenshots as a small zine, prints it in two inks and posts it to you.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#early-access"><span>Get early access</span></a>
+      <a class="btn btn-ghost" href="#process"><span>See how it works</span></a>
+    </div>
+    <p class="hero-spec"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>16 pages. Two inks. Two staples.</p>
+  </div>
+  <div class="fan" aria-hidden="true" data-fan>
+    <div class="fan-in">
+      <div class="pg pg-1"><div class="pg-face pg-text"><b>Things overheard on the N29</b><i class="tx"></i><i class="tx tx-s"></i></div></div>
+      <div class="pg pg-2"><div class="pg-face pg-num"><b>07</b><span>Seven stops, seven strangers</span></div></div>
+      <div class="pg pg-3"><div class="pg-face pg-photo"><i class="ph"></i><span>Flat 3B recipe swap</span><i class="tx tx-s"></i></div></div>
+      <div class="pg pg-4"><div class="pg-face pg-dot"><i class="disc"></i><span>Seven stops, seven strangers</span><i class="tx tx-s"></i></div></div>
+      <div class="pg pg-5"><div class="pg-face pg-cover"><div class="ht"><canvas data-halftone width="10" height="10"></canvas></div><b>Night bus<br>diaries</b><span>Issue 4</span><i class="staple"></i><i class="staple staple-2"></i></div></div>
+    </div>
+  </div>
+</section>
+<div class="marquee" data-marquee role="group" aria-label="Things people print with Offcut"><div class="mq-track"><ul class="mq-set"><li>Tour diaries</li><li>Recipe swaps</li><li>Club newsletters</li><li>Field notes</li><li>Wedding programmes</li><li>Poetry</li><li>Allotment reports</li><li>Fanzines</li></ul><ul class="mq-set" aria-hidden="true"><li>Tour diaries</li><li>Recipe swaps</li><li>Club newsletters</li><li>Field notes</li><li>Wedding programmes</li><li>Poetry</li><li>Allotment reports</li><li>Fanzines</li></ul></div></div>
+<section class="sec sources" id="sources">
+  <div class="sec-head">
+    <h2 class="h2" data-reveal><span class="ln"><span class="ln-i">Bring whatever</span></span><span class="ln"><span class="ln-i">you have.</span></span></h2>
+    <p class="serif sec-intro">No template to fill in. Drop the folder as it is and Offcut works out what each file should become on paper.</p>
+  </div>
+  <ul class="hl" data-hoverlist>
+    <li class="hl-row" data-kind="text">
+      <h3 class="hl-name">Markdown and plain text</h3>
+      <p class="hl-note">Headings become headlines. Lists stay lists.</p>
+      <div class="pv pv-text" aria-hidden="true"><i class="pv-cap"></i><i class="pv-head"></i><i class="pv-lines"></i></div>
+    </li>
+    <li class="hl-row" data-kind="photo">
+      <h3 class="hl-name">Photos and scans</h3>
+      <p class="hl-note">Turned into a one-ink halftone that prints crisp.</p>
+      <div class="pv pv-photo" aria-hidden="true"><i class="pv-sun"></i><i class="pv-dots"></i></div>
+    </li>
+    <li class="hl-row" data-kind="shot">
+      <h3 class="hl-name">Screenshots</h3>
+      <p class="hl-note">Cropped to the conversation and reset in type.</p>
+      <div class="pv pv-shot" aria-hidden="true"><i class="pv-bub"></i><i class="pv-bub pv-bub-r"></i><i class="pv-bub pv-bub-s"></i></div>
+    </li>
+    <li class="hl-row" data-kind="hand">
+      <h3 class="hl-name">Handwriting</h3>
+      <p class="hl-note">Photograph the page. It prints as written, cleaned up.</p>
+      <div class="pv pv-hand" aria-hidden="true"><svg viewBox="0 0 100 125" aria-hidden="true" focusable="false"><path d="M12 30c8-9 12 9 20 0s12 9 20 0 12 9 20 0 10 6 16 2M12 54c8-9 12 9 20 0s12 9 20 0 12 9 20 0M12 78c8-9 12 9 20 0s12 9 20 0 12 9 20 0 10 6 16 2M12 102c8-9 12 9 20 0s9 6 14 2"/></svg></div>
+    </li>
+    <li class="hl-row" data-kind="link">
+      <h3 class="hl-name">Links</h3>
+      <p class="hl-note">Each one becomes a short code in the margin.</p>
+      <div class="pv pv-link" aria-hidden="true"><i class="pv-code"></i><i class="pv-url"></i></div>
+    </li>
+  </ul>
+</section>
+<section class="sec formats" id="formats">
+  <div class="sec-head">
+    <h2 class="h2" data-reveal><span class="ln"><span class="ln-i">Three sizes,</span></span><span class="ln"><span class="ln-i">one stapler.</span></span></h2>
+    <p class="serif sec-intro">Pick a size when you order. You can change it up to the moment you approve the proof.</p>
+  </div>
+  <div class="strip" data-strip>
+    <article class="sp sp-paper is-open">
+      <h3 class="sp-h"><button class="sp-btn" type="button" aria-expanded="true" aria-controls="sp-body-0"><span class="sp-name">Pocket</span><span class="sp-size">A6</span></button></h3>
+      <div class="sp-body" id="sp-body-0"><div class="sp-in">
+        <p class="serif sp-text">Fits a back pocket and a standard envelope. The one to start with.</p>
+        <dl class="sp-specs"><div><dt>Trim</dt><dd>105 × 148 mm</dd></div><div><dt>Pages</dt><dd>16</dd></div><div><dt>Binding</dt><dd>Two staples</dd></div><div><dt>Smallest run</dt><dd>25 copies</dd></div></dl>
+        <div class="sp-art sp-art-0" aria-hidden="true"><i></i></div>
+      </div></div>
+    </article>
+    <article class="sp sp-blue">
+      <h3 class="sp-h"><button class="sp-btn" type="button" aria-expanded="false" aria-controls="sp-body-1"><span class="sp-name">Standard</span><span class="sp-size">A5</span></button></h3>
+      <div class="sp-body" id="sp-body-1"><div class="sp-in">
+        <p class="serif sp-text">Room for photos and longer pieces. Most club newsletters end up here.</p>
+        <dl class="sp-specs"><div><dt>Trim</dt><dd>148 × 210 mm</dd></div><div><dt>Pages</dt><dd>24</dd></div><div><dt>Binding</dt><dd>Two staples</dd></div><div><dt>Smallest run</dt><dd>25 copies</dd></div></dl>
+        <div class="sp-art sp-art-1" aria-hidden="true"><i></i></div>
+      </div></div>
+    </article>
+    <article class="sp sp-ink">
+      <h3 class="sp-h"><button class="sp-btn" type="button" aria-expanded="false" aria-controls="sp-body-2"><span class="sp-name">Fold-out</span><span class="sp-size">A3</span></button></h3>
+      <div class="sp-body" id="sp-body-2"><div class="sp-in">
+        <p class="serif sp-text">Eight panels on one side and a full poster on the other. No staples at all.</p>
+        <dl class="sp-specs"><div><dt>Flat</dt><dd>297 × 420 mm</dd></div><div><dt>Folds to</dt><dd>A5</dd></div><div><dt>Binding</dt><dd>Folded only</dd></div><div><dt>Smallest run</dt><dd>50 copies</dd></div></dl>
+        <div class="sp-art sp-art-2" aria-hidden="true"><i></i></div>
+      </div></div>
+    </article>
+  </div>
+</section>
+<section class="sec process" id="process">
+  <div class="rail" data-rail>
+    <div class="rail-pin">
+      <h2 class="h2" data-reveal><span class="ln"><span class="ln-i">From folder</span></span><span class="ln"><span class="ln-i">to letterbox.</span></span></h2>
+      <div class="rail-meter" aria-hidden="true">
+        <span class="rail-num"><span class="rail-col" data-rail-col><b>1</b><b>2</b><b>3</b><b>4</b></span></span>
+        <span class="rail-of">of 4</span>
+        <span class="rail-bar"><i data-rail-bar></i></span>
       </div>
-    </section>
-
-    <section class="product wrap" aria-label="Product preview">
-      <div class="frame rise d4">
-        <div class="frame-bar"><span></span><span></span><span></span><p class="mono">halcyon / releases / 2.4.0</p></div>
-        <div class="frame-body">
-          <aside class="frame-side">
-            <p class="eyebrow">Releases</p>
-            <ul>
-              <li class="on">2.4.0 <span class="mono">today</span></li>
-              <li>2.3.2 <span class="mono">6 d</span></li>
-              <li>2.3.1 <span class="mono">13 d</span></li>
-              <li>2.3.0 <span class="mono">21 d</span></li>
-            </ul>
-          </aside>
-          <article class="frame-main">
-            <p class="eyebrow">Version 2.4.0</p>
-            <h2>Faster search, quieter alerts.</h2>
-            <p class="muted">Search answers in under 80 ms on large workspaces, and alerts now group by project so your phone buzzes once, not twelve times.</p>
-            <div class="chips">
-              <span class="chip">14 pull requests</span><span class="chip">3 fixes</span><span class="chip amber">1 breaking change</span>
-            </div>
-            <div class="stat-row">
-              <div><p class="num">80<small>ms</small></p><p class="muted">p95 search</p></div>
-              <div><p class="num">-71<small>%</small></p><p class="muted">alert volume</p></div>
-              <div><p class="num">0</p><p class="muted">manual edits</p></div>
-            </div>
-          </article>
-        </div>
+      <ol class="rail-index" aria-hidden="true"><li class="on">Drop the folder</li><li>Offcut lays it out</li><li>Proof it on your phone</li><li>Printed, stapled, posted</li></ol>
+    </div>
+    <ol class="steps">
+      <li class="step" data-step>
+        <div class="art art-drop" aria-hidden="true"><span class="chip">tour-notes.md</span><span class="chip">IMG_2041.jpg</span><span class="chip">setlist.png</span><i class="tray"></i></div>
+        <div class="step-copy"><span class="step-n" aria-hidden="true">1</span><h3 class="h3">Drop the folder</h3><p>Drag in a folder or connect a notes app. Nothing needs renaming, tagging or tidying first.</p></div>
+      </li>
+      <li class="step" data-step>
+        <div class="art art-layout" aria-hidden="true"><div class="spread"><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b b4"></i><i class="b b5"></i><i class="b b6"></i></div></div>
+        <div class="step-copy"><span class="step-n" aria-hidden="true">2</span><h3 class="h3">Offcut lays it out</h3><p>Pieces are ordered, headlines are set and photos are converted for print. You get a first layout in about a minute.</p></div>
+      </li>
+      <li class="step" data-step>
+        <div class="art art-proof" aria-hidden="true"><div class="phone"><i class="pp pp-1"></i><i class="pp pp-2"></i><span class="ok">Approve proof</span></div></div>
+        <div class="step-copy"><span class="step-n" aria-hidden="true">3</span><h3 class="h3">Proof it on your phone</h3><p>Flip through every spread. Move a piece, swap a photo or change the spot colour, then approve the proof.</p></div>
+      </li>
+      <li class="step" data-step>
+        <div class="art art-post" aria-hidden="true"><div class="env"><i class="stamp"></i><span class="addr">A. Reader<br>12 Sample Street<br>Anytown</span></div></div>
+        <div class="step-copy"><span class="step-n" aria-hidden="true">4</span><h3 class="h3">Printed, stapled, posted</h3><p>Your run is printed in two inks, folded, stapled and posted in a paper envelope. No plastic.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+<div class="wipe" data-wipe>
+  <section class="interlude" aria-label="Nobody pins a browser tab to the fridge.">
+    <p class="interlude-t" data-wipe-under><span class="ln"><span class="ln-i">Nobody pins</span></span><span class="ln"><span class="ln-i">a browser tab</span></span><span class="ln"><span class="ln-i">to the fridge.</span></span></p>
+  </section>
+  <section class="numbers" id="numbers">
+    <svg class="tear tear-top" viewBox="0 0 2000 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="tear-fibre" d="M0 40L0 20L11.8 9.2L23.5 14.9L35.3 12.4L47.1 18.6L58.8 9.3L70.6 7.7L82.4 2.4L94.1 2.9L105.9 7.1L117.6 15.3L129.4 18.1L141.2 23.8L152.9 27.6L164.7 13.5L176.5 19.2L188.2 13.2L200.0 16.0L211.8 24.1L223.5 20.1L235.3 17.3L247.1 11.1L258.8 14.1L270.6 13.7L282.4 25.8L294.1 18.9L305.9 12.4L317.6 21.7L329.4 23.1L341.2 25.0L352.9 13.9L364.7 19.8L376.5 22.8L388.2 15.3L400.0 13.3L411.8 10.8L423.5 11.8L435.3 5.9L447.1 15.3L458.8 8.8L470.6 18.2L482.4 13.2L494.1 10.0L505.9 7.0L517.6 16.7L529.4 25.1L541.2 27.4L552.9 28.1L564.7 23.4L576.5 18.7L588.2 26.2L600.0 25.3L611.8 29.8L623.5 24.3L635.3 21.1L647.1 28.6L658.8 30.8L670.6 33.4L682.4 25.4L694.1 17.7L705.9 25.7L717.6 24.5L729.4 24.7L741.2 29.7L752.9 29.6L764.7 27.7L776.5 32.9L788.2 32.7L800.0 29.9L811.8 23.1L823.5 16.3L835.3 19.7L847.1 15.6L858.8 11.3L870.6 19.4L882.4 18.8L894.1 12.2L905.9 14.7L917.6 8.6L929.4 12.5L941.2 18.8L952.9 13.6L964.7 23.6L976.5 25.0L988.2 29.7L1000.0 30.5L1011.8 19.8L1023.5 24.4L1035.3 25.2L1047.1 25.7L1058.8 30.0L1070.6 31.1L1082.4 20.2L1094.1 24.9L1105.9 24.6L1117.6 17.9L1129.4 10.9L1141.2 19.6L1152.9 19.8L1164.7 18.9L1176.5 6.4L1188.2 9.2L1200.0 15.8L1211.8 9.0L1223.5 12.4L1235.3 20.6L1247.1 15.4L1258.8 23.7L1270.6 24.2L1282.4 23.0L1294.1 23.4L1305.9 25.6L1317.6 28.5L1329.4 22.5L1341.2 17.4L1352.9 15.4L1364.7 7.9L1376.5 14.3L1388.2 24.6L1400.0 12.7L1411.8 18.5L1423.5 25.5L1435.3 20.5L1447.1 18.4L1458.8 18.4L1470.6 19.3L1482.4 22.8L1494.1 27.8L1505.9 35.2L1517.6 33.0L1529.4 20.4L1541.2 31.0L1552.9 28.8L1564.7 19.2L1576.5 17.2L1588.2 26.4L1600.0 32.2L1611.8 23.2L1623.5 17.8L1635.3 12.7L1647.1 9.1L1658.8 10.0L1670.6 10.4L1682.4 19.1L1694.1 15.3L1705.9 26.8L1717.6 17.8L1729.4 11.4L1741.2 22.7L1752.9 10.2L1764.7 16.4L1776.5 17.8L1788.2 24.0L1800.0 26.4L1811.8 27.6L1823.5 27.0L1835.3 32.1L1847.1 23.6L1858.8 27.1L1870.6 27.7L1882.4 16.7L1894.1 20.4L1905.9 18.8L1917.6 21.5L1929.4 22.4L1941.2 29.5L1952.9 30.3L1964.7 22.8L1976.5 17.5L1988.2 24.0L2000.0 24.2L2000 40Z"/><path class="tear-sheet" transform="translate(0 7)" d="M0 40L0 20L11.8 14.9L23.5 7.8L35.3 7.5L47.1 14.1L58.8 9.3L70.6 13.7L82.4 12.2L94.1 19.7L105.9 16.5L117.6 22.1L129.4 15.7L141.2 20.8L152.9 14.2L164.7 15.9L176.5 11.5L188.2 6.7L200.0 8.9L211.8 13.4L223.5 20.2L235.3 8.3L247.1 9.9L258.8 10.4L270.6 13.7L282.4 19.4L294.1 24.5L305.9 28.7L317.6 30.9L329.4 28.1L341.2 22.8L352.9 28.8L364.7 28.6L376.5 27.3L388.2 19.8L400.0 17.7L411.8 11.9L423.5 24.3L435.3 13.8L447.1 13.5L458.8 23.7L470.6 19.4L482.4 19.3L494.1 14.0L505.9 9.0L517.6 4.2L529.4 6.6L541.2 7.2L552.9 12.0L564.7 16.1L576.5 15.3L588.2 6.9L600.0 13.0L611.8 19.1L623.5 23.4L635.3 21.2L647.1 2.7L658.8 22.6L670.6 17.9L682.4 18.7L694.1 22.3L705.9 27.4L717.6 22.3L729.4 24.0L741.2 19.4L752.9 18.2L764.7 15.8L776.5 8.4L788.2 14.5L800.0 17.7L811.8 17.3L823.5 14.4L835.3 25.3L847.1 27.1L858.8 26.8L870.6 15.5L882.4 20.7L894.1 20.6L905.9 20.3L917.6 14.2L929.4 13.6L941.2 22.6L952.9 20.6L964.7 20.7L976.5 29.9L988.2 23.7L1000.0 21.6L1011.8 17.2L1023.5 12.6L1035.3 15.3L1047.1 11.5L1058.8 19.4L1070.6 14.8L1082.4 22.0L1094.1 20.7L1105.9 24.7L1117.6 26.7L1129.4 16.5L1141.2 28.7L1152.9 32.7L1164.7 32.4L1176.5 28.3L1188.2 18.8L1200.0 10.3L1211.8 10.1L1223.5 9.9L1235.3 16.6L1247.1 23.0L1258.8 24.0L1270.6 23.1L1282.4 22.2L1294.1 16.9L1305.9 22.1L1317.6 20.7L1329.4 21.7L1341.2 14.5L1352.9 12.8L1364.7 13.6L1376.5 17.2L1388.2 15.2L1400.0 27.6L1411.8 6.8L1423.5 17.8L1435.3 13.9L1447.1 19.7L1458.8 20.7L1470.6 23.6L1482.4 26.4L1494.1 20.9L1505.9 19.9L1517.6 18.2L1529.4 26.8L1541.2 15.6L1552.9 23.1L1564.7 16.0L1576.5 21.1L1588.2 29.0L1600.0 24.7L1611.8 21.3L1623.5 15.0L1635.3 12.5L1647.1 17.5L1658.8 5.2L1670.6 14.1L1682.4 17.6L1694.1 26.9L1705.9 24.5L1717.6 25.1L1729.4 23.3L1741.2 22.6L1752.9 26.0L1764.7 34.8L1776.5 28.3L1788.2 22.0L1800.0 27.2L1811.8 28.2L1823.5 25.3L1835.3 25.6L1847.1 19.6L1858.8 21.9L1870.6 16.3L1882.4 14.5L1894.1 20.4L1905.9 16.3L1917.6 22.9L1929.4 24.8L1941.2 20.7L1952.9 25.9L1964.7 31.9L1976.5 31.0L1988.2 35.5L2000.0 30.7L2000 40Z"/></svg>
+    <div class="numbers-in">
+      <h2 class="h2" data-reveal><span class="ln"><span class="ln-i">One issue,</span></span><span class="ln"><span class="ln-i">by the numbers.</span></span></h2>
+      <ul class="stats"><li class="stat"><span class="flaps" data-flaps="16"><span class="vh">16</span><span class="flap" aria-hidden="true">1</span><span class="flap" aria-hidden="true">6</span></span><p>pages in a Pocket issue</p></li><li class="stat"><span class="flaps" data-flaps="2"><span class="vh">2</span><span class="flap" aria-hidden="true">2</span></span><p>inks: black and one spot colour</p></li><li class="stat"><span class="flaps" data-flaps="25"><span class="vh">25</span><span class="flap" aria-hidden="true">2</span><span class="flap" aria-hidden="true">5</span></span><p>copies in the smallest run</p></li><li class="stat"><span class="flaps" data-flaps="5"><span class="vh">5</span><span class="flap" aria-hidden="true">5</span></span><p>working days from proof to post</p></li></ul>
+      <p class="fine">Sample figures for a made-up product.</p>
+    </div>
+    <svg class="tear tear-bot" viewBox="0 0 2000 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="tear-fibre" d="M0 40L0 20L11.8 11.8L23.5 10.0L35.3 8.4L47.1 10.7L58.8 17.9L70.6 14.1L82.4 13.9L94.1 16.9L105.9 18.6L117.6 21.8L129.4 19.6L141.2 27.6L152.9 20.5L164.7 24.7L176.5 12.7L188.2 17.1L200.0 12.8L211.8 4.0L223.5 14.5L235.3 16.2L247.1 21.4L258.8 26.0L270.6 19.7L282.4 11.4L294.1 21.4L305.9 18.1L317.6 17.6L329.4 15.9L341.2 15.5L352.9 13.7L364.7 14.9L376.5 10.2L388.2 9.6L400.0 8.7L411.8 7.9L423.5 9.7L435.3 7.1L447.1 8.1L458.8 3.8L470.6 3.3L482.4 13.7L494.1 11.0L505.9 10.7L517.6 11.4L529.4 16.9L541.2 7.5L552.9 12.7L564.7 17.0L576.5 16.5L588.2 23.9L600.0 12.0L611.8 14.1L623.5 18.3L635.3 24.0L647.1 26.9L658.8 29.6L670.6 21.9L682.4 21.3L694.1 2.9L705.9 16.8L717.6 26.4L729.4 23.0L741.2 21.9L752.9 24.8L764.7 27.7L776.5 26.2L788.2 25.4L800.0 31.1L811.8 21.9L823.5 25.7L835.3 12.8L847.1 24.2L858.8 25.5L870.6 25.3L882.4 19.3L894.1 30.0L905.9 21.2L917.6 17.6L929.4 17.1L941.2 8.5L952.9 3.7L964.7 8.0L976.5 2.5L988.2 10.1L1000.0 17.6L1011.8 16.0L1023.5 20.1L1035.3 16.1L1047.1 22.5L1058.8 26.5L1070.6 25.8L1082.4 22.2L1094.1 24.6L1105.9 29.4L1117.6 21.0L1129.4 15.6L1141.2 27.2L1152.9 20.2L1164.7 19.9L1176.5 16.0L1188.2 14.9L1200.0 17.0L1211.8 8.9L1223.5 11.4L1235.3 14.2L1247.1 25.9L1258.8 19.2L1270.6 23.8L1282.4 24.4L1294.1 25.8L1305.9 30.6L1317.6 30.5L1329.4 30.1L1341.2 26.3L1352.9 21.8L1364.7 13.3L1376.5 12.8L1388.2 10.1L1400.0 16.3L1411.8 19.1L1423.5 16.4L1435.3 8.0L1447.1 15.1L1458.8 10.7L1470.6 14.0L1482.4 14.1L1494.1 17.8L1505.9 14.7L1517.6 9.7L1529.4 17.1L1541.2 18.3L1552.9 18.2L1564.7 17.9L1576.5 18.0L1588.2 16.0L1600.0 14.6L1611.8 11.5L1623.5 18.5L1635.3 23.8L1647.1 22.1L1658.8 24.8L1670.6 29.2L1682.4 35.1L1694.1 35.9L1705.9 35.9L1717.6 37.6L1729.4 33.7L1741.2 19.3L1752.9 26.6L1764.7 19.0L1776.5 22.2L1788.2 24.3L1800.0 26.4L1811.8 35.6L1823.5 28.7L1835.3 17.7L1847.1 25.8L1858.8 16.7L1870.6 10.2L1882.4 23.1L1894.1 18.1L1905.9 21.7L1917.6 10.9L1929.4 15.3L1941.2 22.2L1952.9 21.9L1964.7 5.3L1976.5 13.6L1988.2 8.4L2000.0 16.8L2000 40Z"/><path class="tear-sheet" transform="translate(0 7)" d="M0 40L0 20L11.8 9.5L23.5 10.9L35.3 17.1L47.1 11.8L58.8 15.9L70.6 18.5L82.4 22.7L94.1 22.2L105.9 30.1L117.6 27.4L129.4 26.4L141.2 25.2L152.9 15.1L164.7 27.0L176.5 16.5L188.2 8.8L200.0 13.6L211.8 16.0L223.5 7.8L235.3 2.4L247.1 10.7L258.8 4.1L270.6 14.8L282.4 17.7L294.1 15.4L305.9 19.3L317.6 22.8L329.4 16.5L341.2 18.4L352.9 28.9L364.7 23.8L376.5 21.1L388.2 26.7L400.0 22.4L411.8 25.0L423.5 16.1L435.3 23.6L447.1 28.0L458.8 24.0L470.6 6.2L482.4 16.5L494.1 21.5L505.9 15.8L517.6 19.1L529.4 12.7L541.2 15.5L552.9 19.2L564.7 19.4L576.5 21.2L588.2 15.8L600.0 15.8L611.8 12.7L623.5 16.3L635.3 13.0L647.1 19.1L658.8 17.8L670.6 10.4L682.4 12.4L694.1 16.9L705.9 24.7L717.6 10.5L729.4 14.4L741.2 19.0L752.9 15.7L764.7 17.6L776.5 21.4L788.2 22.6L800.0 14.7L811.8 18.1L823.5 10.4L835.3 11.5L847.1 15.1L858.8 18.8L870.6 18.8L882.4 9.3L894.1 16.7L905.9 28.7L917.6 23.3L929.4 16.3L941.2 14.7L952.9 10.6L964.7 13.2L976.5 10.0L988.2 10.3L1000.0 15.9L1011.8 16.5L1023.5 18.9L1035.3 16.1L1047.1 7.5L1058.8 18.2L1070.6 15.4L1082.4 17.1L1094.1 26.7L1105.9 16.2L1117.6 10.5L1129.4 8.7L1141.2 2.4L1152.9 12.9L1164.7 9.0L1176.5 10.0L1188.2 2.4L1200.0 8.3L1211.8 9.1L1223.5 17.6L1235.3 16.8L1247.1 16.4L1258.8 26.6L1270.6 33.8L1282.4 33.4L1294.1 26.0L1305.9 31.1L1317.6 19.1L1329.4 24.9L1341.2 18.8L1352.9 24.5L1364.7 21.0L1376.5 26.9L1388.2 30.8L1400.0 33.5L1411.8 19.4L1423.5 19.6L1435.3 13.2L1447.1 14.5L1458.8 15.5L1470.6 16.3L1482.4 14.7L1494.1 9.9L1505.9 13.4L1517.6 13.5L1529.4 17.1L1541.2 21.3L1552.9 25.8L1564.7 20.0L1576.5 21.4L1588.2 14.5L1600.0 8.9L1611.8 11.5L1623.5 11.0L1635.3 13.2L1647.1 11.4L1658.8 11.6L1670.6 15.0L1682.4 15.4L1694.1 8.0L1705.9 15.7L1717.6 20.8L1729.4 19.7L1741.2 24.0L1752.9 20.5L1764.7 30.9L1776.5 23.2L1788.2 26.1L1800.0 15.7L1811.8 32.1L1823.5 25.5L1835.3 37.6L1847.1 34.7L1858.8 30.5L1870.6 25.9L1882.4 17.7L1894.1 21.2L1905.9 20.0L1917.6 19.0L1929.4 13.2L1941.2 2.9L1952.9 12.5L1964.7 16.0L1976.5 16.0L1988.2 14.8L2000.0 13.1L2000 40Z"/></svg>
+  </section>
+</div>
+<section class="sec pricing" id="pricing" data-pricing>
+  <div class="sec-head">
+    <h2 class="h2" data-reveal><span class="ln"><span class="ln-i">Pay for paper,</span></span><span class="ln"><span class="ln-i">not for seats.</span></span></h2>
+    <p class="serif sec-intro">Laying out is free for as long as you like. You pay when something gets printed.</p>
+  </div>
+  <div class="bill" role="group" aria-label="Billing period">
+    <button type="button" class="bill-b" data-bill="monthly" aria-pressed="true">Monthly</button>
+    <button type="button" class="bill-b" data-bill="yearly" aria-pressed="false">Yearly <span class="bill-tag">2 months free</span></button>
+  </div>
+  <div class="plans">
+    <article class="plan" data-plan="proof">
+      <h3 class="plan-name">Proof</h3>
+      <p class="plan-price"><span class="cur">$</span><span class="amt" data-amt>0</span></p>
+      <p class="plan-note" data-note>Free, no card needed</p>
+      <p class="serif plan-blurb">Lay out as many issues as you like and read them on screen.</p>
+      <ul class="plan-list"><li>Unlimited layouts</li><li>On-screen proofs</li><li>PDF export with a watermark</li></ul>
+      <a class="btn btn-ghost" href="#early-access" data-pick="proof" aria-label="Get early access on the Proof plan"><span>Get early access</span></a>
+    </article>
+    <article class="plan plan-f" data-plan="run">
+      <h3 class="plan-name">Run</h3>
+      <p class="plan-price"><span class="cur">$</span><span class="amt" data-amt>18</span></p>
+      <p class="plan-note" data-note>per month, billed monthly</p>
+      <p class="serif plan-blurb">One printed run a month, posted to you.</p>
+      <ul class="plan-list"><li>25 copies of one issue each month</li><li>Pocket or Standard size</li><li>Black plus one spot colour</li><li>Posted to one address</li></ul>
+      <a class="btn btn-paper" href="#early-access" data-pick="run" aria-label="Get early access on the Run plan"><span>Get early access</span></a>
+    </article>
+    <article class="plan" data-plan="press">
+      <h3 class="plan-name">Press</h3>
+      <p class="plan-price"><span class="cur">$</span><span class="amt" data-amt>60</span></p>
+      <p class="plan-note" data-note>per month, billed monthly</p>
+      <p class="serif plan-blurb">For clubs and small publishers with a mailing list.</p>
+      <ul class="plan-list"><li>150 copies each month</li><li>All three sizes</li><li>A second spot colour</li><li>Posted to up to 150 addresses</li></ul>
+      <a class="btn btn-ghost" href="#early-access" data-pick="press" aria-label="Get early access on the Press plan"><span>Get early access</span></a>
+    </article>
+  </div>
+  <p class="fine">Sample prices. Postage inside one country is included.</p>
+</section>
+<section class="sec faq" id="faq">
+  <div class="sec-head"><h2 class="h2" data-reveal><span class="ln"><span class="ln-i">Questions,</span></span><span class="ln"><span class="ln-i">answered.</span></span></h2></div>
+  <div class="qa">
+    <details class="q"><summary><h3 class="q-h">Do I need to know how to design?</h3><i class="q-x" aria-hidden="true"></i></summary><p class="serif q-a">No. Offcut makes the layout decisions and shows you a proof. You can move pieces around or leave it exactly as it comes out.</p></details>
+    <details class="q"><summary><h3 class="q-h">What does two inks mean?</h3><i class="q-x" aria-hidden="true"></i></summary><p class="serif q-a">Every issue is printed in black plus one spot colour you choose. Photos become halftones in one of the two, which is what gives a zine its look and keeps the price low.</p></details>
+    <details class="q"><summary><h3 class="q-h">Can I see it before it is printed?</h3><i class="q-x" aria-hidden="true"></i></summary><p class="serif q-a">Always. Nothing goes to the press until you approve the proof, and laying out is free on every plan.</p></details>
+    <details class="q"><summary><h3 class="q-h">How long does it take to arrive?</h3><i class="q-x" aria-hidden="true"></i></summary><p class="serif q-a">Runs are printed twice a week. Most orders are in the post within five working days of the approved proof.</p></details>
+    <details class="q"><summary><h3 class="q-h">Who owns what I upload?</h3><i class="q-x" aria-hidden="true"></i></summary><p class="serif q-a">You do. Your files are used to make your issue and nothing else, and you can delete them at any time.</p></details>
+    <details class="q"><summary><h3 class="q-h">Can I post copies to other people?</h3><i class="q-x" aria-hidden="true"></i></summary><p class="serif q-a">On the Press plan you can upload a list of addresses and each copy is posted separately.</p></details>
+  </div>
+</section>
+<section class="cta" id="early-access">
+  <div class="cta-in">
+    <h2 class="h2 cta-h" data-reveal><span class="ln"><span class="ln-i">Be in the</span></span><span class="ln"><span class="ln-i">first print run.</span></span></h2>
+    <p class="serif cta-body">Leave an address and we will write once, when the press is ready for you.</p>
+    <form class="ea" data-form action="#early-access" method="get" novalidate>
+      <label class="ea-label" for="ea-email">Email address</label>
+      <div class="ea-row">
+        <input class="ea-input" id="ea-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required placeholder="you@example.com" aria-describedby="ea-msg">
+        <button class="btn btn-paper" type="submit"><span>Get early access</span></button>
       </div>
-    </section>
-
-    <section id="features" class="features wrap" aria-labelledby="f-title">
-      <p class="eyebrow">Features</p>
-      <h2 id="f-title">Everything a release page needs, nothing it does not.</h2>
-      <div class="grid3">
-        <article class="card reveal"><p class="mono num-label">01</p><h3>Reads the work</h3><p class="muted">Merged pull requests, labels and linked issues become a draft in seconds. Nothing to fill in.</p></article>
-        <article class="card reveal"><p class="mono num-label">02</p><h3>Writes for people</h3><p class="muted">One page per release in plain words, grouped by what changed for the reader, not by repository.</p></article>
-        <article class="card reveal"><p class="mono num-label">03</p><h3>Publishes anywhere</h3><p class="muted">Your docs site, an email, a chat channel or an RSS feed, from the same approved draft.</p></article>
-      </div>
-    </section>
-
-    <section id="how" class="how wrap" aria-labelledby="h-title">
-      <p class="eyebrow">How it works</p>
-      <h2 id="h-title">Three steps, about four minutes.</h2>
-      <ol class="steps">
-        <li class="reveal"><span class="mono">Step 1</span><h3>Connect a repository</h3><p class="muted">Read-only access. Halcyon never pushes code.</p></li>
-        <li class="reveal"><span class="mono">Step 2</span><h3>Tag a release</h3><p class="muted">A draft appears with every change sorted and explained.</p></li>
-        <li class="reveal"><span class="mono">Step 3</span><h3>Approve and send</h3><p class="muted">Edit a line or two, press send, and the page goes out.</p></li>
-      </ol>
-    </section>
-
-    <section class="quote wrap reveal" aria-label="What a customer said">
-      <blockquote>
-        <p>&ldquo;Our users finally read the changelog. Support tickets about &lsquo;what changed&rsquo; dropped to almost nothing.&rdquo;</p>
-        <footer class="muted mono">A product lead at a 40-person team (placeholder quote)</footer>
-      </blockquote>
-    </section>
-
-    <section id="faq" class="faq wrap" aria-labelledby="q-title">
-      <p class="eyebrow">FAQ</p>
-      <h2 id="q-title">Questions</h2>
-      <details><summary>Does it work with private repositories?</summary><p class="muted">Yes. Access is read-only and scoped to the repositories you pick.</p></details>
-      <details><summary>Can I edit the draft before it goes out?</summary><p class="muted">Always. Nothing is published until someone on your team approves it.</p></details>
-      <details><summary>What does it cost?</summary><p class="muted">It is free during the beta. Paid plans will be announced at least 30 days ahead.</p></details>
-    </section>
-
-    <section id="start" class="start wrap" aria-labelledby="s-title">
-      <div class="card start-card reveal">
-        <h2 id="s-title">Get early access</h2>
-        <p class="muted">One email when your spot is ready. No newsletter.</p>
-        <form id="signup" class="signup" novalidate>
-          <label class="sr" for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
-          <button class="btn primary" type="submit">Join the beta</button>
-        </form>
-        <p id="signup-msg" class="fine mono" role="status" aria-live="polite"></p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot wrap">
-    <p class="mono muted">&copy; 2026 Halcyon (placeholder brand)</p>
-    <p class="mono muted">Built from <a href="https://github.com/Tech-Realm/starter-landing">starter-landing</a></p>
-  </footer>
+      <p class="ea-msg" id="ea-msg" role="alert"></p>
+      <p class="fine">One email. No newsletter.</p>
+    </form>
+    <div class="slip" data-slip hidden tabindex="-1">
+      <h3 class="h3">Early access requested</h3>
+      <p>Demo mode: nothing was sent. This is the request the page would post.</p>
+      <pre class="slip-pre"><code data-slip-code></code></pre>
+      <button class="link" type="button" data-slip-reset>Use a different address</button>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="dock" data-dock>
+  <div class="dither" aria-hidden="true"></div>
+  <div class="dock-in">
+    <p class="dock-blurb serif">A small press for the things you already wrote down.</p>
+    <ul class="dock-links"><li><a href="#pricing">Pricing</a></li><li><a href="#faq">Questions</a></li><li><a href="#early-access">Early access</a></li><li><a href="404.html">A missing page</a></li></ul>
+    <p class="fine dock-note">Offcut is a fictional product. This page is the starter-landing template.</p>
+  </div>
+  <div class="wm" data-wm aria-hidden="true"><span class="wm-a">Offcut</span><span class="wm-b">Offcut</span></div>
+</footer>
+<!--page:end-->
+</div>
 </body>
 </html>

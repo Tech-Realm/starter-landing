@@ -1,11 +1,14 @@
 {
   "name": "starter-landing",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Fast static landing page with a dot-field hero. No build step.",
+  "type": "module",
+  "description": "Static marketing landing page with hand-written motion patterns. No framework, no build step, no dependencies.",
   "license": "MIT",
   "scripts": {
     "dev": "sh ./dev.sh",
-    "start": "sh ./dev.sh"
+    "start": "sh ./dev.sh",
+    "bake": "node scripts/bake.mjs",
+    "test": "python3 scripts/check.py && node scripts/test-logic.mjs"
   }
 }
