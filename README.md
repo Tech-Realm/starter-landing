@@ -8,7 +8,7 @@ The product on the page, Offcut, is made up. Every word of it sits in one file s
 
 ![starter-landing screenshot](docs/screenshot.png)
 
-Live demo: <DEMO_URL>
+Live demo: https://landing.demo.logicpacks.io/
 
 Open as a pack: https://logicpacks.io/Tech-Realm/starter-landing
 
