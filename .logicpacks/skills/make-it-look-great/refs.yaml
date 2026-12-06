@@ -2,41 +2,92 @@ version: 1
 kind: project
 code:
   - id: tokens
-    path: assets/nova.css
-    symbol: bg
-    lines: [26, 39]
-    sha256: 6c0719d99d22f90a39fee79585927e5ef9d7ac242269fc25b935a097127532fa
+    path: assets/site.css
+    symbol: paper
+    lines: [9, 21]
+    sha256: a1772da722b764f7123be492d75dc88579efec55318f58989dec62484fb9f015
     role: config
-  - id: dot-field
-    path: assets/dotfield.js
-    symbol: mountDotField
-    lines: [11, 81]
-    sha256: 524cb3cf5d259b3db61b30045aff8673dd1ac92a3aa2108987f2c906294619b8
-    role: renders
-  - id: hero-markup
-    path: index.html
-    symbol: class
-    lines: [28, 40]
-    sha256: 8bc9aee50ab4b18d605051d690b5ecf712f0035a2b35f1812ab85f287567dc28
-    role: renders
+  - id: type-scale
+    path: assets/site.css
+    symbol: font
+    lines: [41, 48]
+    sha256: 9e90893d28af1e9175a1f7a1f59eecea25b552a9251197609574c7e7918f70c1
+    role: config
   - id: hero-layout
     path: assets/site.css
     symbol: position
-    lines: [12, 19]
-    sha256: adef452e232cad09ce6c48f7b699b9d991b181f721526c4b7b40372f336ccc30
+    lines: [83, 89]
+    sha256: 6a4dba156f7ef0359266504d24f7329c70eda361ce184c3815f922b6420f4456
     role: config
+  - id: motion-states
+    path: assets/site.css
+    symbol: animation
+    lines: [417, 451]
+    sha256: 77c25adb799ff4fd4f71340885229426636f92bf9bf5cf748cfb47222a88da18
+    role: config
+  - id: reduced-motion
+    path: assets/site.css
+    symbol: scroll-behavior
+    lines: [456, 462]
+    sha256: 356a972470c6bd890957219fbded3cdfa35bd78478836546164f0c9338038941
+    role: config
+  - id: hero-markup
+    path: assets/render.js
+    symbol: hero
+    lines: [45, 69]
+    sha256: 6509b1b2316ea5766d1fb456b1bee0bbfa9a60cae1506fb4b78db8cea36f7e43
+    role: renders
+  - id: page-order
+    path: assets/render.js
+    symbol: renderPage
+    lines: [269, 283]
+    sha256: e252126374dc4ad904573120b89abd37964edf2b4cbf053dc414ee348ebc03ea
+    role: renders
+  - id: scroll-loop
+    path: assets/motion.js
+    symbol: scrub
+    lines: [26, 35]
+    sha256: 266af7372822841192739d3aba0978974e31922aff27e198f8ced7bfea7ce298
+    role: handler
+  - id: halftone
+    path: assets/motion.js
+    symbol: halftone
+    lines: [267, 325]
+    sha256: 15fdb2272d5c2a8095cf6e12c94c40a034c58f845456e891eec71df3539b35e9
+    role: renders
+  - id: pricing-logic
+    path: assets/logic.js
+    symbol: priceFor
+    lines: [14, 22]
+    sha256: 49560550725dad572e9e1c7240b4524b7fc6736a9292b95dee7c3a48ef71b789
+    role: other
+  - id: form-submit
+    path: assets/main.js
+    symbol: form
+    lines: [61, 101]
+    sha256: 95130b53a45a66ad6e6412e64d79092aafa892f35d2da26207c528747941a6bf
+    role: handler
+  - id: logic-tests
+    path: scripts/test-logic.mjs
+    symbol: test
+    lines: [44, 46]
+    sha256: 294038c8f3b955006ef406f82aeed9418cbe29d67651aad173087191f6dd0dc8
+    role: test
 screens:
   - route: /
     file: index.html
-    line: 28
+    line: 36
+  - route: /404.html
+    file: 404.html
+    line: 17
 flows:
-  - name: restyle the landing page
-    steps: ["./dev.sh", "open http://127.0.0.1:5173 at 1440 and 390 wide", "change copy or sections", "python3 scripts/check.py"]
+  - name: change the copy
+    steps: ["edit content.js", "npm run bake", "./dev.sh", "open http://127.0.0.1:5320 at 1440 and 390 wide", "npm test"]
     demo:
       start: ./dev.sh
-      url: http://127.0.0.1:5173/
-      action: submit the waitlist form with any email
-      expect: "status line says You are on the list, no network request"
+      url: http://127.0.0.1:5320/
+      action: submit the early access form with any email address
+      expect: "a slip titled Early access requested shows the JSON the page would post, and no network request is made"
 services: []
 verify:
-  - python3 scripts/check.py
+  - npm test

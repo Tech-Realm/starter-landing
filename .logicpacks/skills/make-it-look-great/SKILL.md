@@ -1,108 +1,104 @@
 ---
 name: make-it-look-great
-description: Restyle or extend the starter-landing page in the NovaMotion look (near-black, Fraunces headlines, Geist UI, one amber accent, dot-field hero) while keeping it static and LCP under 1.5 s on mobile. Use before changing index.html or assets/.
+description: Restyle or extend the starter-landing page in its print-shop look (uncoated paper, black ink, one spot blue, condensed Archivo headlines, a fan of zine pages as the hero object) and its hand-written motion, while keeping it static, dependency-free and LCP under 1.5 s on a phone. Use before changing content.js, assets/ or the HTML pages.
 ---
 # Make it look great (starter-landing)
 
-Use this when you restyle, extend or add a screen to this app. Follow the rules below exactly; they keep every screen in one
-visual language (dark, calm, one warm accent, serif headlines) and keep the page fast on a phone.
+Use this when you restyle, extend or add a section to this page. The page looks like something that came off a small press:
+paper, one black, one spot colour, big condensed type, sharp sheets with one corner cut off. Follow the rules below; they are
+what keeps it from sliding back into a generic template.
 
 ## Where the look lives
 
-- `assets/nova.css` lines 26-39: colour tokens, fonts, easing (`--ease`), buttons, cards, badges, `.rise` entrance.
-- `assets/site.css`: layout of every section and the mobile breakpoints (860 px, 520 px).
-- `assets/dotfield.js` (`mountDotField`): the hero canvas.
-- `index.html` lines 28-40: the hero markup.
+- `content.js`: every word. Copy changes happen here and nowhere else, then `npm run bake`.
+- `assets/site.css` lines 9-21: colour, font and spacing tokens. lines 41-48: the type roles and the headline line mask.
+- `assets/site.css` lines 83-89: the hero. lines 417-451: every opening and reveal state. lines 456-462: the still version.
+- `assets/render.js` lines 45-69 (`hero`): hero markup. lines 269-283 (`renderPage`): section order.
+- `assets/motion.js`: one function per motion pattern. lines 26-35 (`scrub`) is the shared scroll loop, lines 267-325 (`halftone`) the cover canvas.
+- `assets/logic.js` lines 14-22 (`priceFor`) and `assets/main.js` lines 61-101: pricing switch and form.
 
-Run it first and look at it: `./dev.sh` (no keys needed), then open http://127.0.0.1:5173. Check 1440 px wide and 390 px wide.
+Run it first and look at it: `./dev.sh` (no keys needed), then open http://127.0.0.1:5320. Check 1440 px wide and 390 px wide.
 
 ## Colour (use the tokens, never new hex values)
 
 | token | value | use |
 |---|---|---|
-| `--bg` | `#121212` | page background |
-| `--panel` | `#1b1b1b` | cards, panels, inputs on hover |
-| `--line` | `#2c2c2c` | 1 px borders and dividers |
-| `--ink` | `#ececea` | body text and headlines |
-| `--muted` | `#a3a3a1` | secondary text, labels |
-| `--accent` | `#efb548` | ONE warm accent: the primary button, the one number or word that matters, focus rings |
+| `--paper` | `#ecece6` | page background: cool, uncoated stock. Not cream. |
+| `--stock` | `#dfdfd7` | one deeper paper for a section that needs to separate (How it works) |
+| `--sheet` | `#fbfbf8` | a sheet lying on the paper: cards, plans, zine pages, text on blue or black |
+| `--ink` | `#000` | type, rules, the marquee band, the call to action section |
+| `--blue` | `#1f35ff` | THE spot colour: fills, the numbers section, hover fills, one headline line, focus rings |
+| `--muted` | `#55554f` | secondary text on paper |
+| `--alert` | `#ffb3a1` | form errors on black only |
 
-- One accent per view. If two things are amber, one of them is wrong.
-- No gradients on text, no glows, no drop shadows heavier than a 1 px line. Depth comes from `--panel` on `--bg`.
-- Status colours are allowed only inside small badges (mock = amber, live = green).
+- Two inks, like the product. If you want a different brand colour, change `--blue` and nothing else. Check white text on it stays at 4.5:1 or better.
+- No gradients as decoration, no glass, no glow. The only gradients are drawn things (text lines, halftone dots).
+- Shadows only under things that are physically lying on the page (zine pages, the envelope, the hover preview).
+- Whole sections change colour (paper, black band, blue numbers, black call to action). Do not tint cards instead.
 
 ## Type
 
-- Headlines: **Fraunces** (`var(--display)`), weight 400-600, letter-spacing -0.02em, line-height 1.05. Big: `clamp(2.6rem, 7vw, 5.2rem)` for h1.
-- UI and body: **Geist** (`var(--sans)`), 15-17 px, line-height 1.55. Labels, numbers, code, eyebrows: **Geist Mono** (`var(--mono)`), 11-13 px, uppercase with 0.12em tracking for eyebrows.
-- Fonts are self-hosted woff2 from the OFL `@fontsource-variable` packages in `assets/fonts/`, with `font-display: swap`. Never add a Google Fonts link or a second font family.
-- Line length 45-75 characters for paragraphs (`max-width: 60ch`).
+- Headlines: **Archivo** at width 62 (`font-stretch: 62%`), weight 800, line-height 0.86 to 0.9, sentence case with a full stop. Hero up to `10.4rem`, section heads `clamp(3rem, 9.4vw, 8.4rem)`.
+- Body and UI: Archivo at normal width, weight 420, 17 px, line-height 1.5. Emphasis by weight 640, never by colour.
+- Ledes, intros and FAQ answers: **Instrument Serif**, 21 to 26 px, line-height 1.22, at most about 30 characters wide next to a headline.
+- The footer wordmark is the only wide setting (width 125, weight 900).
+- No uppercase labels, no eyebrow lines above headings, no monospace except the JSON in the form slip.
+- Headlines are written as explicit lines in `content.js` (`lines: [...]`). Keep hero lines to 16 characters so they fit 390 px.
+- Fonts are two self-hosted woff2 files (OFL) in `assets/fonts/`. Never add a font link or a third family.
 
-## Composition: one asset carries the page, the UI is the hero
+## Composition
 
-- Each view has ONE thing that carries it: on this page the hero headline over the dot field, then the HTML product preview (`.frame`) right under it. Everything else is quiet text on dark.
-- No stock photos, no illustration packs, no icon soup. If you need an image, use a real capture of the app.
-- Generous space: sections at least 96 px apart on desktop, 64 px on mobile. Align to one 1120 px column.
+- One object carries the page: the fan of five zine pages in the hero, drawn in CSS with a canvas halftone on the cover. It returns as the share image. Do not add a second hero object, a stock photo or an icon set.
+- Paper things are sharp-cornered and have one corner cut (`clip-path` with `--cut`): plans, strip panels, step drawings, the form slip, previews. Interactive things are pills: buttons, the header, the billing switch, inputs. Do not mix the two.
+- Structure is drawn with 2 px black rules (list rows, FAQ), not boxes.
+- Numbers appear only where there is a real sequence (the four steps) or a real figure (the split-flap board).
+- Left aligned, one wide column with `--gut` side margins. The only centred thing is the interlude sentence.
+- Section order is in `renderPage`. Cut sections rather than add them.
 
-## Motion explains, it does not decorate
+## Motion
 
-- Entrances: elements rise 14 px and fade in once, `0.8s cubic-bezier(0.22, 1, 0.36, 1)`, staggered 80 ms (`.rise .d1 .d2 ...`). Nothing loops except the hero field.
-- Background field (if this view has one): canvas 2D dot matrix with slow wave lines, capped at 30 fps, devicePixelRatio capped at 1.5, paused when off-screen (IntersectionObserver) and in hidden tabs (visibilitychange), one still frame under `prefers-reduced-motion`. Quieter dots behind the headline so it always reads. No video backgrounds, no Lottie, no WebGL for decoration.
-- Hover: border colour or 1 px lift only, 200 ms with the same easing.
-- Every animation must respect `prefers-reduced-motion: reduce`.
+Each pattern is one function in `assets/motion.js` plus its states in `assets/site.css`. Rules that every pattern follows:
+
+- Animate `transform` and `opacity` only. (Two user-triggered exceptions change layout on purpose: the strip widening and FAQ rows opening.)
+- Start when the element is on screen, stop when it leaves: use `scrub(el, fn)` for scroll-linked work and `onEnter(els, fn)` for one-shot reveals. Do not add scroll listeners.
+- Nothing loops except the marquee and the cover halftone, and both pause off screen and in hidden tabs. The halftone is capped at about 30 fps and a device pixel ratio of 2.
+- One easing for everything that moves: `var(--ease)`.
+- One orchestrated moment: the hero opening (shutters open line by line, copy fades up, the pages are dealt). Below it only headings reveal, line by line. Do not add fade-ups to paragraphs or cards.
+- Hidden starting states live inside `@media (prefers-reduced-motion: no-preference)` and behind the `.js` class, so without JavaScript and with reduced motion everything is simply in its finished place. Keep new states there.
+- The hero headline must be in place from the first paint: its reveal is a paper shutter over static text (`.sh`), not text sliding in from outside a mask. That is what keeps it the LCP element.
+- No animation library. If a pattern is missing, write it the same way: under 60 lines, no dependencies.
 
 ## Mobile first (390 px)
 
-- Design at 390 px first, then widen. No horizontal scroll at 390 px (`document.documentElement.scrollWidth <= 390`).
-- Tap targets at least 44 px tall. Inputs at least 16 px font so iOS does not zoom.
-- Stack columns below 720 px; keep the primary action visible without scrolling.
+- No horizontal scroll at 390 px. `main` clips the tilted marquee and the torn edges; keep wide decoration inside `main`.
+- Tap targets at least 44 px. Inputs at 16 px or more.
+- The hover list shows its previews inline as thumbnails on touch; the strip stacks and opens on tap; the process rail becomes a progress line down the left edge.
+- The primary action is visible without scrolling.
 
-## Speed (LCP under 1.5 s on mobile)
+## Speed
 
-- The LCP element is the headline text, not an image. Preload the Fraunces woff2 used by the h1.
-- No render-blocking third-party scripts, no analytics in the template, no web fonts from CDNs.
-- Images: WebP or AVIF, explicit width and height, `loading="lazy"` below the fold.
-- Keep JS for the first view small: this page ships about 5 KB of JavaScript as one module; keep it under 15 KB.
-
-## This template
-
-### Hero (`index.html` lines 28-40, `assets/site.css` lines 12-19)
-- One eyebrow (Geist Mono, uppercase), one h1 of at most six words over two lines, one accent word in amber (`<em>`), one lede of at most two lines at 1440 px, two buttons (primary amber + quiet), one fine-print line.
-- The dot field (`assets/dotfield.js`, `mountDotField`) is the only moving thing on the page. Keep `calm` centred on the headline so dots stay faint behind the copy. Do not add a second canvas, a video or a gradient blob.
-- The headline is the LCP element. Keep it text, keep the Fraunces preload in `<head>`.
-
-### The product is the hero asset
-- The preview under the hero (`.frame`) is built in HTML and CSS, not a screenshot, so it stays sharp and weighs nothing. Replace its content with your real product's screen: real labels, real numbers in Geist Mono, one amber chip.
-- If you must use an image instead, use a real capture as WebP with width and height set, under 120 KB, and keep it below the fold on mobile.
-
-### Sections
-- Order: hero, product, features (3 cards), how it works (3 steps), one quote, FAQ (native `<details>`), waitlist, footer. Cut sections rather than add them.
-- Feature cards: a mono number in amber (`01`), a Fraunces h3, two lines of muted text. No icons.
-- Quotes: mark sample quotes as samples until you have real ones with permission.
-- Sections rise once via `.reveal` (IntersectionObserver in `assets/main.js`).
-
-### Waitlist form
-- `submitSignup()` in `assets/main.js` stores the email in the browser only. To go live, POST to your own endpoint; keep any provider key on that server, never in this page.
-- Show the result in the `role="status"` line; never use `alert()`.
-
+- First load is about 215 KB, most of it the two fonts. Budget 300 KB, enforced by `scripts/check.py`.
+- LCP is the hero headline text. Keep both font preloads in `<head>`, keep the script a deferred module, keep the headline in the baked HTML.
+- No images in the first view. If you add images below, give them width, height, alt and `loading="lazy"`.
+- CLS is 0: headline lines never wrap (`white-space: nowrap`), flaps have fixed boxes, nothing is injected above existing content.
 
 ## Checklist before you finish
 
-- [ ] Only the six colour tokens are used; one amber accent per view.
-- [ ] Headlines in Fraunces, UI in Geist, numbers and labels in Geist Mono; no new font files or font links.
-- [ ] Entrance rises use `cubic-bezier(0.22, 1, 0.36, 1)` and run once; nothing else loops.
-- [ ] `prefers-reduced-motion: reduce` shows a still page.
-- [ ] 390 px wide: no horizontal scroll, tap targets >= 44 px, primary action above the fold.
-- [ ] Lighthouse mobile: LCP < 1.5 s, CLS < 0.05.
-- [ ] Exactly one h1; the hero headline is at most six words with one amber word.
-- [ ] The product preview shows your real product, not lorem ipsum; sample quotes are labelled.
-- [ ] `python3 scripts/check.py` prints ok.
-- [ ] No key values anywhere (code, docs, screenshots). Keys are names in `.env.example` only.
+- [ ] Copy changed only in `content.js`, then `npm run bake`.
+- [ ] Only the tokens are used; blue is the single accent.
+- [ ] Headlines condensed 800 with a full stop; ledes in the serif; no uppercase labels or eyebrows.
+- [ ] New paper things have the cut corner; new controls are pills with a visible focus ring.
+- [ ] New motion uses `scrub` or `onEnter`, transforms and opacity only, with a still state under reduced motion and without JavaScript.
+- [ ] 390 px wide: no horizontal scroll, tap targets 44 px, primary action above the fold.
+- [ ] Phone LCP under 1.5 s with the headline as the LCP element; CLS under 0.02; first load under 300 KB.
+- [ ] No inline scripts, styles or handlers; nothing from another origin.
+- [ ] `npm test` passes.
+- [ ] No key values anywhere. The form stays a demo until it posts to your own endpoint.
 
 ## Verify
 
 ```bash
 ./dev.sh &
-python3 scripts/check.py
-curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:5173/
+npm test
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:5320/
 ```

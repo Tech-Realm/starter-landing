@@ -3,9 +3,12 @@ protected:
   - paths: ["assets/fonts/**"]
     level: no-touch
     why: Self-hosted OFL fonts with their licence file. Do not swap them for a CDN or add families.
-  - paths: ["assets/nova.css"]
+  - paths: ["assets/site.css"]
     level: maintainer-review
-    why: The colour tokens and type scale every section uses.
+    why: The colour tokens, type scale and every motion state live here.
+  - paths: ["index.html"]
+    level: maintainer-review
+    why: The page body is generated. Change content.js or assets/render.js, then run npm run bake.
 forbidden:
   - name: no-hardcoded-keys
     regex: "(sk-|sk_live_|pk_live_|rk_live_)[A-Za-z0-9]{16,}"
@@ -18,11 +21,11 @@ forbidden:
   - name: new-dependency
     pattern: new dependency
     level: needs-approval
-    why: The template has no dependencies on purpose.
+    why: The template has no dependencies on purpose. The motion is hand-written; do not add an animation library.
 required_checks:
-  - name: html
-    run: "python3 scripts/check.py"
-limits: {max_files_changed: 30, max_lines: 1200}
+  - name: test
+    run: "npm test"
+limits: {max_files_changed: 30, max_lines: 1500}
 agents:
   must_read: [make-it-look-great]
-  ask_before: [adding a framework or build step, adding analytics or third-party scripts]
+  ask_before: [adding a framework or build step, adding analytics or third-party scripts, loosening the Content-Security-Policy]
